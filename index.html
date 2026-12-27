@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dossier des contrats</title>
+<meta name="claude:search" content="Tableau de contrats clandestins façon jeu de rôle GTA. On filtre les opérations et on ouvre leur fiche. Style terminal pirate sombre, rouge et vert.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Barlow+Condensed:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--card:#101318;--line:#2a303a;--ink:#e9e6df;--dim:#8a909b;--red:#ff2b3d;--cash:#35f08a;--inf:#b98cff;--amb:#ffb020;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg) linear-gradient(#ffffff07 1px,transparent 1px) 0 0/100% 34px;color:var(--ink);font:500 18px/1.35 'Barlow Condensed',sans-serif}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0004 3px);box-shadow:inset 0 0 160px #000;z-index:5}
+main{max-width:1050px;margin:auto;padding:20px}
+.tape{background:repeating-linear-gradient(45deg,var(--red) 0 22px,#000 22px 44px);height:12px}
+header{padding:44px 0 26px}
+h1{font:900 clamp(54px,13vw,142px)/.85 'Big Shoulders Stencil Display',Impact,sans-serif;text-transform:uppercase;text-shadow:3px 0 var(--red),-3px 0 #19d8ff;animation:g 5s steps(1) infinite}
+@keyframes g{92%{transform:translate(6px,-2px) skewX(-8deg);text-shadow:-9px 0 var(--red),9px 0 #19d8ff}95%{transform:translate(-4px,1px)}97%{transform:none}}
+.term{font-family:'Share Tech Mono',monospace;color:var(--cash);margin-top:18px;min-height:1.4em}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+button,select{font:700 18px 'Barlow Condensed',sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:9px 16px;cursor:pointer}
+button:hover,button.on{background:var(--red);border-color:var(--red);color:#000}
+:focus-visible{outline:2px solid var(--cash);outline-offset:3px}
+select{margin-left:auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.c{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:190px;padding:20px;position:relative;overflow:hidden;border-top:4px solid var(--s);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);transition:transform .15s}
+button.c:hover{background:#181c23;color:var(--ink);border-color:var(--s);transform:translateY(-4px)}
+.c h2{font:900 34px/.95 'Big Shoulders Stencil Display',Impact,sans-serif;text-transform:uppercase;margin:8px 0 10px}
+.st{color:var(--s);font-family:'Share Tech Mono',monospace;font-size:14px}
+.sk{letter-spacing:3px}.sk i{font-style:normal;filter:grayscale(1) brightness(.25)}
+.pay{margin-top:auto;padding-top:16px;font:400 32px 'Share Tech Mono',monospace;color:var(--cash);text-shadow:0 0 14px currentColor}
+.pay.i{color:var(--inf)}
+dialog{margin:auto;width:min(500px,92vw);background:#0c0e12;color:var(--ink);border:2px solid var(--red);padding:28px;box-shadow:0 0 70px #ff2b3d66}
+dialog::backdrop{background:#000c;backdrop-filter:blur(5px)}
+dl{margin:18px 0;border-top:1px dashed var(--line)}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line)}
+dt{color:var(--dim)}dd{text-align:right}
+.stamp{display:inline-block;margin-left:14px;border:3px solid var(--s);color:var(--s);padding:2px 12px;transform:rotate(-8deg);font:900 24px 'Big Shoulders Stencil Display',Impact,sans-serif;text-transform:uppercase}
+@media(max-width:600px){select{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Ctext x='20' y='120' fill='white' font-size='18' font-family='monospace' transform='rotate(-25 160 100)'%3E© LINGUANAS%3C/text%3E%3C/svg%3E")}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.22}
+#boot{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-content:center;text-align:center;gap:18px;padding:20px;cursor:pointer;animation:out .5s 2.4s forwards}
+#boot b{font:900 clamp(40px,10vw,90px) 'Big Shoulders Stencil Display',Impact,sans-serif;color:var(--red);animation:blink .4s steps(1) 4}
+#boot span{display:block;width:min(360px,80vw);height:8px;border:1px solid var(--cash);background:linear-gradient(var(--cash),var(--cash)) 0/0 100% no-repeat;animation:load 2.2s forwards}
+@keyframes load{to{background-size:100% 100%}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@keyframes blink{50%{opacity:.15}}
+.tape{background-size:62px 100%;animation:tape 1s linear infinite}
+@keyframes tape{to{background-position:62px 0}}
+#tick{overflow:hidden;white-space:nowrap;border-block:1px solid var(--red);font-family:'Share Tech Mono',monospace;color:var(--red);padding:6px 0}
+#tick div{display:inline-block;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.c{animation:in .55s backwards}
+@keyframes in{from{opacity:0;transform:translateY(30px) skewY(4deg);filter:brightness(3)}}
+.c:before{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;transform:skewX(-20deg);background:linear-gradient(90deg,#0000,#ffffff26,#0000);transition:left .5s}
+.c:hover:before{left:120%}
+button.c:hover{box-shadow:0 0 28px -4px var(--s)}
+dialog[open]{animation:in .35s}
+dialog .stamp{animation:slam .45s .25s backwards}
+@keyframes slam{from{opacity:0;transform:scale(3.5) rotate(15deg)}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--red);color:#000;padding:10px 18px;z-index:30;width:max-content;max-width:90vw}
+#toast:empty{display:none}
+footer{margin-top:34px;text-align:center;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){#boot,#rain{display:none}}
+#gate{position:fixed;inset:0;z-index:20;overflow:auto;display:grid;padding:16px;text-align:center;background:radial-gradient(circle,#2a070bf2,#000 70%);transition:opacity .6s,transform .6s,visibility .6s}
+#gate.open{opacity:0;transform:scale(1.6);visibility:hidden}
+#box{margin:auto;width:min(330px,100%);padding:22px;border:2px solid var(--red);background:#07080aee;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 60px #ff2b3d99,inset 0 0 30px #ff2b3d33}}
+#box b{display:block;font:900 52px 'Big Shoulders Stencil Display',Impact,sans-serif;color:var(--red);animation:g 3s steps(1) infinite}
+#msg{font-family:'Share Tech Mono',monospace;color:var(--cash)}
+#dots{font-size:34px;letter-spacing:12px;margin:8px 0 14px;color:var(--cash)}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pad button{font-size:26px;padding:10px}
+#box.bad{animation:shake .4s;border-color:#fff}
+#box.bad #msg,#box.bad #dots{color:var(--red)}
+@keyframes shake{25%{transform:translateX(-14px)}50%{transform:translateX(12px)}75%{transform:translateX(-8px)}}
+.radar{width:74px;height:74px;margin:0 auto 8px;border-radius:50%;border:2px solid var(--cash);background:conic-gradient(#35f08acc,#0000 30%);animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#gate.open{transform:none}}
+.bg{position:absolute;top:0;bottom:0;left:12px;width:46%;overflow:hidden;z-index:-1;text-align:left;font:13px/1.5 'Share Tech Mono',monospace;color:var(--cash);opacity:.45;pointer-events:none}
+.bg.r{left:auto;right:12px;text-align:right;color:var(--red)}
+#con{margin:auto;width:min(520px,100%);text-align:left;font:16px/1.8 'Share Tech Mono',monospace;color:var(--cash);background:#000d;border:1px solid var(--cash);padding:20px;box-shadow:0 0 40px #35f08a55}
+#con[hidden]{display:none}
+#box:not([hidden]){animation:in .5s,glow 2s .5s infinite alternate}
+#box.bad:not([hidden]){animation:shake .4s}
+.flash{position:fixed;inset:0;z-index:25;pointer-events:none;display:grid;place-content:center;text-align:center;font:900 clamp(40px,11vw,120px)/1 'Big Shoulders Stencil Display',Impact,sans-serif;color:#000;background:var(--cash);animation:fl 1.5s forwards}
+@keyframes fl{0%,20%,35%{opacity:1}12%,28%{opacity:.2}60%{opacity:1;transform:none}to{opacity:0;transform:scale(2.5)}}
+@media(prefers-reduced-motion:reduce){.flash{display:none}}
+body.locked main,body.locked #tick,body.locked .tape{visibility:hidden}
+body:not(.locked) main{animation:in .9s}
+#gate{background:radial-gradient(circle at 50% 40%,#3a0810,#000 70%) #000;perspective:420px}
+.floor{position:fixed;left:-60%;right:-60%;bottom:-12%;height:58%;z-index:-1;transform:rotateX(68deg);background:repeating-linear-gradient(90deg,var(--red) 0 2px,#0000 2px 64px),repeating-linear-gradient(var(--red) 0 2px,#0000 2px 64px);animation:road 1.2s linear infinite;opacity:.45;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000)}
+@keyframes road{to{background-position:0 64px,0 64px}}
+.hud{position:fixed;top:14px;left:0;right:0;font:13px 'Share Tech Mono',monospace;letter-spacing:2px;color:var(--ink);text-shadow:0 0 8px var(--red)}
+#gate:after{content:"";position:fixed;left:0;right:0;height:90px;top:-100px;background:linear-gradient(#0000,#ff2b3d44,#0000);animation:scan 3s linear infinite;pointer-events:none}
+@keyframes scan{to{top:100%}}
+#con,#box{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+#box.bad:not([hidden]){animation:shake .4s}
+#pad button{border-color:var(--red);box-shadow:inset 0 0 14px #ff2b3d55;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+#pad button:active{transform:scale(.9);background:var(--cash)}
+#spot{position:fixed;left:-250px;top:-250px;width:500px;height:500px;pointer-events:none;z-index:4;background:radial-gradient(closest-side,#ff2b3d2e,#0000);mix-blend-mode:screen}
+#loot{margin-top:14px;font:clamp(26px,6vw,46px) 'Share Tech Mono',monospace;color:var(--cash);text-shadow:0 0 22px var(--cash)}
+#loot small{display:block;font:500 18px 'Barlow Condensed',sans-serif;color:var(--dim);text-shadow:none}
+.c{background:linear-gradient(160deg,color-mix(in srgb,var(--s) 14%,var(--card)),var(--card) 55%);box-shadow:inset 0 -2px var(--s)}
+.c h2{text-shadow:0 0 18px var(--s)}
+@media(prefers-reduced-motion:reduce){#spot,#gate:after{display:none}}
+#gate{background:#04000f}
+#warp{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.rings{position:fixed;left:50%;top:50%;z-index:-1;pointer-events:none}
+.rings i{position:absolute;width:var(--w);height:var(--w);left:calc(var(--w)/-2);top:calc(var(--w)/-2);border-radius:50%;border:3px dashed #19d8ff88;box-shadow:0 0 30px #19d8ff55;animation:spin 18s linear infinite;--w:460px}
+.rings i:nth-child(2){--w:580px;border:2px solid #0000;border-top-color:#ff2bd6;border-bottom-color:#ff2bd6;animation:spin 4s linear infinite reverse}
+.rings i:nth-child(3){--w:720px;border:10px dotted #7b4dff66;animation-duration:40s}
+#box{border-color:#19d8ff;background:#08031ce6}
+#box b{color:#fff;text-shadow:4px 0 #ff2bd6,-4px 0 #19d8ff,0 0 30px #7b4dff}
+#pad button{border-color:#19d8ff;box-shadow:inset 0 0 16px #19d8ff55}
+#pad button:hover{background:#19d8ff;color:#000}
+h1{background:linear-gradient(100deg,#fff 35%,var(--red) 50%,#fff 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(3px 0 var(--red)) drop-shadow(-3px 0 #19d8ff);animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.rings i{border-color:#35f08a66;box-shadow:0 0 30px #35f08a44}
+.rings i:nth-child(2){border-color:#0000;border-top-color:#ff2b3d;border-bottom-color:#ff2b3d}
+.rings i:nth-child(3){border-color:#ffd23f44}
+#box{border-color:#35f08a;background:#020b07d9;backdrop-filter:blur(6px)}
+#box b{text-shadow:4px 0 var(--red),-4px 0 var(--cash),0 0 30px var(--cash)}
+#pad button{border-color:#35f08a;box-shadow:inset 0 0 16px #35f08a44}
+#pad button:hover{background:var(--cash);color:#000}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+button.c:hover{border:2px solid;border-image:conic-gradient(from var(--a),var(--s),#0000 30%,#fff 50%,#0000 70%,var(--s)) 1;animation:in .55s backwards,orbit 1.2s linear infinite}
+@keyframes orbit{to{--a:360deg}}
+.rings{display:none}
+#spot{mix-blend-mode:normal;will-change:transform}
+#box{backdrop-filter:none}
+#gate:after{top:0;transform:translateY(-100px);animation:scan2 3s linear infinite;will-change:transform}
+@keyframes scan2{to{transform:translateY(100vh)}}
+h1{animation-timing-function:steps(48)}
+#tick div,.radar{will-change:transform}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-label="Code secret"><canvas id="warp" aria-hidden="true"></canvas><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div><div class="hud"></div><div id="con"></div><div id="box" hidden><div class="radar"></div><b>LINGUANAS</b><p id="msg" role="status">Entre le code secret</p><div id="dots"></div><div id="pad"></div></div></div>
+<canvas id="rain"></canvas>
+<div class="tape"></div>
+<div id="tick"><div></div></div>
+<main>
+<header>
+<p style="font:900 clamp(34px,7vw,64px)/1 'Big Shoulders Stencil Display',Impact,sans-serif;letter-spacing:.2em;color:var(--red);text-shadow:0 0 24px var(--red);margin-bottom:12px">LINGUANAS</p>
+<h1>Dossier des contrats</h1>
+<p class="term" id="term"></p>
+</header>
+<nav id="nav"></nav>
+<div id="grid"></div>
+<footer>© LINGUANAS. Toute reprise doit citer la source.</footer>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<script>
+const S=[['Disponible','#35f08a'],['À débloquer','#ffb020'],['Bientôt disponible','#ff2b3d']];
+// nom, statut, groupe, danger, gain, influence, infos
+const D=[
+['Braquage de distributeur',0,0,1,7100,50,{Type:'Braquage',Mission:'Percez un distributeur et repartez avec les billets avant l’arrivée de la police.','Prix d’entrée':'Gratuit','Gains potentiels':'$6 800 – $7 400','Objet requis':'Perceuse (Dark Market)'}],
+['Cambriolage',0,0,1,100000,100,{Type:'Maison','Gains potentiels':'$0 – $200 000','Objet requis':'Kit de crochetage avancé (Dark Market)'}],
+['Pillage de conteneur',0,0,2,26000,200,{Type:'Braquage',Mission:'Découpez le cadenas à la meuleuse sans la faire surchauffer, puis videz le conteneur.','Prix d’entrée':'Gratuit','Gains potentiels':'$22 000 – $30 000','Objet requis':'Meuleuse (Dark Market)'}],
+['Go Fast',1,0,2,25000],
+['Menaces & intimidations',1,0,2,32500,0,{Type:'Mission','Déblocage':'$5 000','Gains potentiels':'$15 000 – $50 000','Objet requis':'Arme'}],
+['Braquage de supérette',2,0,1,82500,100,{Type:'Braquage','Gains potentiels':'$75 000 – $90 000'}],
+['Colis',2,1,3,0,20,{Accès:'Proposé aléatoirement par notification'}],
+['King Of The Hill',2,1,3,0,40,{Accès:'Proposé aléatoirement par notification'}],
+['Braquage de banque',2,1,4,260000],
+['Bijouterie',2,1,4,800000],
+['Pacific Bank',2,1,5,3200000]];
+const $=i=>document.getElementById(i);
+const skull=n=>`<span class="sk" role="img" aria-label="Danger ${n} sur 5">${'💀'.repeat(n)}<i>${'💀'.repeat(5-n)}</i></span>`;
+const pay=d=>d[4]?'~$'+d[4].toLocaleString('fr-FR'):'+'+d[5]+' influence';
+let f='all',sort='';
+function render(){
+ let l=D.filter(d=>f==='all'||(f[0]==='s'?d[1]==f[1]:d[2]==f[1]));
+ if(sort)l.sort((a,b)=>sort==='gain'?b[4]-a[4]:a[3]-b[3]);
+ $('grid').innerHTML=l.map(d=>`<button class="c" data-i="${D.indexOf(d)}" style="--s:${S[d[1]][1]}"><span class="st">${S[d[1]][0]} / ${d[2]?'👥 Groupe':'👤 Solo'}</span><h2>${d[0]}</h2>${skull(d[3])}<span class="pay ${d[4]?'':'i'}">${pay(d)}</span></button>`).join('');
+}
+const F=[['all','Tous'],['s0','Disponibles'],['s1','À débloquer'],['s2','Bientôt'],['g0','Solo'],['g1','Groupe']];
+$('nav').innerHTML=F.map(([k,n])=>`<button data-f="${k}" class="${k==='all'?'on':''}" aria-pressed="${k==='all'}">${n}</button>`).join('')+'<select id="sort" aria-label="Trier"><option value="">Ordre du dossier</option><option value="gain">Plus gros gains</option><option value="risk">Moins dangereux</option></select>';
+$('nav').onclick=e=>{const k=e.target.dataset.f;if(!k)return;f=k;document.querySelectorAll('[data-f]').forEach(b=>{b.classList.toggle('on',b.dataset.f===k);b.setAttribute('aria-pressed',b.dataset.f===k)});render()};
+$('sort').onchange=e=>{sort=e.target.value;render()};
+$('grid').onclick=e=>{
+ const c=e.target.closest('.c');if(!c)return;
+ const d=D[c.dataset.i],x={Équipe:d[2]?'Groupe':'Solo',Danger:skull(d[3]),...d[6]};
+ if(d[4])x['Gain estimé']=pay(d);
+ if(d[5])x.Influence='+'+d[5]+' pts';
+ $('dlg').innerHTML=`<div style="--s:${S[d[1]][1]}"><span class="stamp">${S[d[1]][0]}</span><h1 style="font-size:46px;margin-top:20px;animation:none">${d[0]}</h1><dl>${Object.entries(x).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><form method="dialog"><button>Fermer le dossier</button></form></div>`;
+ $('dlg').showModal();
+};
+render();
+const msg='> Connexion au réseau clandestin... accès sécurisé accordé_';
+let n=0;const t=setInterval(()=>{$('term').textContent=msg.slice(0,++n);if(n>=msg.length)clearInterval(t)},35);
+// Change ce texte pour mettre ton pseudo ou le nom de ton serveur
+const CREDIT='© LINGUANAS. Copie interdite sans citer la source.';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('tick').firstChild.textContent='⚠ TERRITOIRE LINGUANAS ⚠ ZONE SURVEILLÉE ⚠ LA POLICE ÉCOUTE ⚠ NE FAIS CONFIANCE À PERSONNE '.repeat(6);
+function fx(){
+ document.querySelectorAll('.c').forEach((c,i)=>{
+  c.style.animationDelay=i*70+'ms';
+  c.onpointermove=e=>{if(calm||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.transform=`perspective(600px) rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*12}deg)`};
+  c.onpointerleave=()=>c.style.transform='';
+  const d=D[c.dataset.i];if(calm||!d[4])return;
+  const el=c.querySelector('.pay'),t0=performance.now();
+  const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1100));el.textContent='~$'+Math.round(d[4]*p).toLocaleString('fr-FR');if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+ });
+}
+const base=render;render=()=>{base();fx()};
+render();
+const cv=$('rain'),g=cv.getContext('2d');let drops=[];
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight;drops=Array.from({length:Math.ceil(innerWidth/18)},()=>Math.random()*innerHeight)};
+size();addEventListener('resize',size);
+if(!calm)setInterval(()=>{if(document.hidden||document.body.classList.contains('locked'))return;g.fillStyle='rgba(7,8,10,.18)';g.fillRect(0,0,cv.width,cv.height);g.font='15px monospace';drops.forEach((y,i)=>{g.fillStyle=i%7?'#35f08a':'#ff2b3d';g.fillText('01$#X'[Math.random()*5|0],i*18,y);drops[i]=y>cv.height&&Math.random()>.96?0:y+18})},70);
+let code='',ac;
+const main=document.querySelector('main'),gate=$('gate'),box=$('box');main.inert=true;document.body.classList.add('locked');
+const beep=(f,d=.08)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.type='square';o.frequency.value=f;v.gain.value=.05;o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
+$('pad').innerHTML=['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k=>`<button type="button">${k}</button>`).join('');
+const dots=()=>$('dots').textContent='●'.repeat(code.length)+'○'.repeat(4-code.length);
+function press(k){
+ if(box.hidden||gate.classList.contains('open')||code.length>3)return;
+ beep(600);
+ if(k==='C')code='';else if(k==='⌫')code=code.slice(0,-1);else code+=k;
+ dots();box.className='';
+ if(code==='C')return;
+ if(code.length<4){$('msg').textContent='Entre le code secret';return}
+ if(code==='0303'){$('msg').textContent='ACCÈS AUTORISÉ';beep(1200,.4);setTimeout(()=>{gate.classList.add('open');const fl=document.createElement('div');fl.className='flash';fl.textContent='CONNEXION ÉTABLIE';document.body.append(fl);setTimeout(()=>fl.remove(),1600);main.inert=false;document.body.classList.remove('locked');scrollTo(0,0);render()},700)}
+ else{$('msg').textContent='ACCÈS REFUSÉ';box.className='bad';beep(140,.4);setTimeout(()=>{code='';dots()},600)}
+}
+$('pad').onclick=e=>{if(e.target.tagName==='BUTTON')press(e.target.textContent)};
+addEventListener('keydown',e=>{if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫')});
+dots();
+const hex=()=>Math.random().toString(16).slice(2,8).toUpperCase();
+const line=()=>{const d=D[Math.random()*D.length|0];return[`const node_${hex()} = await tunnel.open(0x${hex()});`,`if (!auth(user)) { trace.wipe(); }`,`[CONTRAT] ${d[0]} :: ${pay(d)}`,`decrypt(packet_${hex()}) // OK`,`IP ${Math.random()*255|0}.***.***.${Math.random()*255|0} masquée`,`> LINGUANAS.net / relais ${hex()}`][Math.random()*6|0]};
+const feeds=[...document.querySelectorAll('.bg')].map(el=>({el,l:Array.from({length:60},line)}));
+const flow=()=>feeds.forEach(f=>{f.l.shift();f.l.push(line());f.el.textContent=f.l.join('\n')});
+flow();const bgT=setInterval(()=>{if(gate.classList.contains('open'))clearInterval(bgT);else if(!calm)flow()},120);
+const steps=['> Recherche du réseau...','> Réseau détecté : LINGUANAS_PRIVÉ','> Tentative de connexion...','> Contournement du pare-feu... ██████░░','> ⚠ RÉSEAU PRIVÉ : connexion bloquée','> Code d’accès requis_'];
+steps.forEach((s,i)=>setTimeout(()=>{const p=document.createElement('p');p.textContent=s;if(i>3)p.style.color='var(--red)';$('con').append(p);beep(i>3?200:900,.05)},calm?0:i*700));
+setTimeout(()=>{$('con').hidden=true;box.hidden=false},calm?600:5000);
+const hud=document.querySelector('.hud');
+const clock=()=>hud.textContent='● SIGNAL CRYPTÉ   '+new Date().toLocaleTimeString('fr-FR');clock();setInterval(clock,1000);
+const spot=document.createElement('div');spot.id='spot';document.body.append(spot);
+addEventListener('pointermove',e=>spot.style.transform=`translate(${e.clientX}px,${e.clientY}px)`);
+const wc=$('warp'),w=wc.getContext('2d');
+const wsize=()=>{wc.width=innerWidth;wc.height=innerHeight};wsize();addEventListener('resize',wsize);
+const SNIP=['auth(user)','if(!code) lock();','0x4F2A9C','decrypt(data)','ping 10.0.*.*','root@linguanas:~#','trace.wipe()','await tunnel()','const key = hash();','sudo connect','<ACCESS/>','01101001','firewall.bypass()','proxy.on()','return true;'];
+let nodes=[],ft=0,openAt=0;
+const build=()=>{const n=Math.min(150,Math.max(55,wc.width*wc.height/8000|0)),cols=Math.ceil(Math.sqrt(n*wc.width/wc.height)),rows=Math.ceil(n/cols);nodes=Array.from({length:cols*rows},(_,i)=>({x:(i%cols+Math.random())*wc.width/cols,y:((i/cols|0)+Math.random())*wc.height/rows,p:Math.random()*6.283,t:SNIP[Math.random()*SNIP.length|0]}))};
+build();addEventListener('resize',build);
+let last=0;
+function warp(now=0){
+ if(now&&now-last<31){requestAnimationFrame(warp);return}last=now;
+ const W=wc.width,H=wc.height,D2=Math.max(110,Math.sqrt(W*H/nodes.length)*1.6);ft+=.024;
+ w.fillStyle='#010805';w.fillRect(0,0,W,H);w.font='11px monospace';w.textAlign='center';
+ const q=nodes.map(n=>({x:n.x+Math.cos(ft+n.p)*18,y:n.y+Math.sin(ft*.8+n.p)*18,t:n.t,p:n.p}));
+ q.forEach((a,i)=>{for(let j=i+1;j<q.length;j++){const b=q[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>D2)continue;
+   w.strokeStyle=`rgba(53,240,138,${(1-d/D2)*.8})`;w.lineWidth=1;w.beginPath();w.moveTo(a.x,a.y);w.lineTo(b.x,b.y);w.stroke();
+   if((i+j)%9===0){const t=(ft*1.5+a.p)%1;w.fillStyle='#ff2b3d';w.fillRect(a.x+(b.x-a.x)*t-2,a.y+(b.y-a.y)*t-2,4,4)}}});
+ q.forEach((a,i)=>{const hot=(Math.sin(ft*3+a.p*5)>.85);w.fillStyle=hot?'#fff':i%6?'#35f08a':'#ff2b3d';w.fillRect(a.x-2,a.y-2,4,4);w.fillText(a.t,a.x,a.y-7)});
+ if(gate.classList.contains('open')&&!openAt)openAt=performance.now();
+ if(!calm&&(!openAt||performance.now()-openAt<1500))requestAnimationFrame(warp);
+}
+warp();
+let tm;const warn=()=>{$('toast').textContent='⛔ '+CREDIT;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',3000)};
+['copy','cut'].forEach(n=>document.addEventListener(n,e=>{e.preventDefault();e.clipboardData.setData('text/plain',CREDIT);warn()}));
+['contextmenu','dragstart'].forEach(n=>document.addEventListener(n,e=>{e.preventDefault();warn()}));
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','u','p'].includes(e.key.toLowerCase())){e.preventDefault();warn()}});
+</script>
+</body>
+</html>
